@@ -1,14 +1,22 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const Faq = () => {
+const Faq = ({ sectionData, items }) => {
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFaq = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-  const preguntas = [
+  const etiquetaSuperior =
+    sectionData?.etiquetaSuperior || 'Preguntas Frecuentes';
+  const tituloParte1 = sectionData?.tituloParte1 || 'Respuestas antes de tu';
+  const tituloDestacado = sectionData?.tituloDestacado || 'primera visita';
+  const descripcion =
+    sectionData?.descripcion ||
+    'Despejá las dudas habituales sobre la consulta médica, estudios previos y modalidades de atención.';
+
+  const preguntasDefault = [
     {
       pregunta: '¿Cuándo debo consultar a un reumatólogo?',
       respuesta:
@@ -36,7 +44,8 @@ const Faq = () => {
     },
   ];
 
-  // Variantes de animación Framer Motion
+  const preguntas = items && items.length > 0 ? items : preguntasDefault;
+
   const fadeUp = {
     hidden: { opacity: 0, y: 24 },
     visible: {
@@ -74,23 +83,22 @@ const Faq = () => {
               variants={fadeUp}
               className="text-xs font-bold tracking-[0.18em] text-[#6E3B96] uppercase"
             >
-              Preguntas Frecuentes
+              {etiquetaSuperior}
             </motion.p>
             <motion.h2
               variants={fadeUp}
               className="font-serif text-3xl sm:text-4xl xl:text-[48px] font-bold text-[#1D1D26] leading-[1.14] tracking-tight"
             >
-              Respuestas antes de tu{' '}
+              {tituloParte1}{' '}
               <span className="italic font-normal text-[#6E3B96]">
-                primera visita
+                {tituloDestacado}
               </span>
             </motion.h2>
             <motion.p
               variants={fadeUp}
               className="text-base sm:text-[17px] text-[#555563] max-w-2xl mx-auto"
             >
-              Despejá las dudas habituales sobre la consulta médica, estudios
-              previos y modalidades de atención.
+              {descripcion}
             </motion.p>
           </motion.div>
 
@@ -107,7 +115,7 @@ const Faq = () => {
 
               return (
                 <motion.div
-                  key={item.pregunta}
+                  key={item._id || item.pregunta}
                   variants={fadeUp}
                   className={`rounded-2xl border bg-white transition-colors duration-200 ${
                     isOpen

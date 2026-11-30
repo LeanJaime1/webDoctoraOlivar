@@ -1,73 +1,87 @@
 import { motion } from 'framer-motion';
 
-const Mission = () => {
-  const pilares = [
+const Mission = ({ data }) => {
+  const etiquetaSuperior = data?.etiquetaSuperior || 'Nuestra Misión';
+  const citaParte1 =
+    data?.citaParte1 ||
+    '“Nuestra misión es construir una relación médico-paciente';
+  const citaDestacado1 =
+    data?.citaDestacado1 || 'armónica, empática y de confianza';
+  const citaParte2 =
+    data?.citaParte2 ||
+    ', orientada a aliviar el dolor, reducir los síntomas y alcanzar un';
+  const citaDestacado2 = data?.citaDestacado2 || 'control integral';
+  const citaParte3 = data?.citaParte3 || 'de la enfermedad reumática.”';
+
+  const pilaresDefault = [
     {
-      titulo: "Diagnóstico temprano",
+      titulo: 'Diagnóstico temprano',
       descripcion:
-        "Detectar a tiempo las enfermedades autoinmunes e inflamatorias previene daños articulares irreversibles.",
-      icono: (
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.8}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M3 12h4l3-7 4 14 3-7h4"
-          />
-        </svg>
-      ),
+        'Detectar a tiempo las enfermedades autoinmunes e inflamatorias previene daños articulares irreversibles.',
     },
     {
-      titulo: "Enfoque integral",
+      titulo: 'Enfoque integral',
       descripcion:
-        "No tratamos síntomas aislados: entendemos al organismo en su totalidad desde la clínica médica.",
-      icono: (
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.8}
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M14.828 9.172l-2.121 4.95-4.95 2.121 2.121-4.95 4.95-2.121z"
-          />
-        </svg>
-      ),
+        'No tratamos síntomas aislados: entendemos al organismo en su totalidad desde la clínica médica.',
     },
     {
-      titulo: "Acompañamiento continuo",
+      titulo: 'Acompañamiento continuo',
       descripcion:
-        "Seguimiento directo y cercano para ajustar tratamientos y sostener el bienestar en el tiempo.",
-      icono: (
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.8}
-        >
-          <circle cx="7" cy="7" r="2.5" />
-          <circle cx="17" cy="17" r="2.5" />
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M9.5 7H14a3 3 0 013 3v1.5M14.5 17H10a3 3 0 01-3-3v-1.5"
-          />
-        </svg>
-      ),
+        'Seguimiento directo y cercano para ajustar tratamientos y sostener el bienestar en el tiempo.',
     },
   ];
 
-  // Variantes de animación Framer Motion
+  const iconosPilares = [
+    <svg
+      key="mission-icon-0"
+      className="h-5 w-5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.8}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3 12h4l3-7 4 14 3-7h4"
+      />
+    </svg>,
+    <svg
+      key="mission-icon-1"
+      className="h-5 w-5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.8}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M14.828 9.172l-2.121 4.95-4.95 2.121 2.121-4.95 4.95-2.121z"
+      />
+    </svg>,
+    <svg
+      key="mission-icon-2"
+      className="h-5 w-5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.8}
+    >
+      <circle cx="7" cy="7" r="2.5" />
+      <circle cx="17" cy="17" r="2.5" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9.5 7H14a3 3 0 013 3v1.5M14.5 17H10a3 3 0 01-3-3v-1.5"
+      />
+    </svg>,
+  ];
+
+  const pilaresData =
+    data?.pilares && data.pilares.length > 0 ? data.pilares : pilaresDefault;
+
   const fadeUp = {
     hidden: { opacity: 0, y: 24 },
     visible: {
@@ -98,22 +112,20 @@ const Mission = () => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Cruz médica */}
           <path
             d="M92 28C92 21.3726 97.3726 16 104 16H136C142.627 16 148 21.3726 148 28V92H212C218.627 92 224 97.3726 224 104V136C224 142.627 218.627 148 212 148H148V212C148 218.627 142.627 224 136 224H104C97.3726 224 92 218.627 92 212V148H28C21.3726 148 16 142.627 16 136V104C16 97.3726 21.3726 92 28 92H92V28Z"
             fill="#FFFFFF"
             fillOpacity="0.06"
           />
-          {/* Pulso */}
           <motion.path
             initial={{ pathLength: 0, opacity: 0.25 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{
               duration: 5,
               repeat: Infinity,
-              repeatType: "loop",
+              repeatType: 'loop',
               repeatDelay: 0.8,
-              ease: "easeInOut",
+              ease: 'easeInOut',
             }}
             d="M16 120H88L102 90L120 150L138 102L148 120H224"
             stroke="#1EC2F3"
@@ -138,7 +150,7 @@ const Mission = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="text-xs font-bold tracking-[0.2em] text-[#8CE2FC] uppercase mb-5"
           >
-            Nuestra Misión
+            {etiquetaSuperior}
           </motion.p>
 
           {/* Cita principal */}
@@ -150,13 +162,11 @@ const Mission = () => {
             className="border-l-2 border-[#1EC2F3] pl-5 sm:pl-8 max-w-4xl"
           >
             <p className="font-serif text-[22px] sm:text-3xl lg:text-[38px] font-normal text-white leading-[1.35] sm:leading-[1.3] tracking-tight">
-              “Nuestra misión es construir una relación médico-paciente{" "}
-              <span className="italic text-[#D8B4F8]">
-                armónica, empática y de confianza
-              </span>
-              , orientada a aliviar el dolor, reducir los síntomas y alcanzar un{" "}
-              <span className="italic text-[#5CE1FF]">control integral</span> de
-              la enfermedad reumática.”
+              {citaParte1}{' '}
+              <span className="italic text-[#D8B4F8]">{citaDestacado1}</span>
+              {citaParte2}{' '}
+              <span className="italic text-[#5CE1FF]">{citaDestacado2}</span>{' '}
+              {citaParte3}
             </p>
           </motion.blockquote>
 
@@ -168,16 +178,15 @@ const Mission = () => {
             viewport={{ once: true, amount: 0.15 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-10 sm:mt-14"
           >
-            {pilares.map((item) => (
+            {pilaresData.map((item, idx) => (
               <motion.div
-                key={item.titulo}
+                key={item._key || item.titulo}
                 variants={fadeUp}
                 whileHover={{ y: -4 }}
                 className="group rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-6 sm:p-7 transition-all duration-200 hover:bg-white/[0.11] hover:border-[#1EC2F3]/40"
               >
-                {/* Círculo del ícono en celeste */}
                 <div className="mb-4 sm:mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#1EC2F3]/20 text-[#5CE1FF] transition-colors duration-200 group-hover:bg-[#1EC2F3] group-hover:text-[#3A1954]">
-                  {item.icono}
+                  {iconosPilares[idx % iconosPilares.length]}
                 </div>
 
                 <h3 className="font-serif text-lg font-semibold text-white mb-2 sm:mb-2.5">

@@ -1,29 +1,65 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
-const Contact = () => {
-  const [motivoSeleccionado, setMotivoSeleccionado] = useState('Primera consulta');
-
-  const motivos = [
+const Contact = ({ data }) => {
+  const motivosDefault = [
     'Primera consulta',
     'Reumatología',
     'Capilaroscopia Periungueal',
     'Clínica Médica',
     'Seguimiento / Estudios',
+    'Otras especialidades',
   ];
 
-  const whatsappNumber = '5491157043506';
+  const motivos =
+    data?.motivosConsulta && data.motivosConsulta.length > 0
+      ? data.motivosConsulta
+      : motivosDefault;
+
+  const [motivoSeleccionado, setMotivoSeleccionado] = useState(motivos[0]);
+
+  const motivoActivo = motivos.includes(motivoSeleccionado)
+    ? motivoSeleccionado
+    : motivos[0];
+
+  const etiquetaSuperior = data?.etiquetaSuperior || 'Contacto y Turnos';
+  const tituloParte1 = data?.tituloParte1 || 'Coordinemos tu';
+  const tituloDestacado = data?.tituloDestacado || 'próxima consulta';
+  const descripcion =
+    data?.descripcion ||
+    'Tu salud y tu tranquilidad son lo más importante. Agenda tu turno de Reumatología y recibe una atención integral, humana y especializada. Estamos para guiarte en cada paso de tu tratamiento con el compromiso, la empatía y la calidez que mereces.';
+
+  const direccion = data?.direccion || 'Pueyrredón 1324, Ramos Mejía';
+  const direccionDetalle = data?.direccionDetalle || 'Provincia de Buenos Aires';
+  const enlaceMaps =
+    data?.enlaceMaps ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${direccion}, ${direccionDetalle}`
+    )}`;
+
+  const horarios = data?.horarios || 'Lunes a Viernes • 9:00 a 18:00 h';
+  const horariosDetalle =
+    data?.horariosDetalle || 'Atención con turnos programados';
+
+  const whatsappNumber = (data?.whatsappNumero || '5491157043506').replace(/\D/g, '');
+  const telefonoDisplay = data?.telefonoDisplay || '+54 9 11 5704-3506';
+  const telefonoDetalle =
+    data?.telefonoDetalle || 'Respuesta rápida en horario de atención';
+
+  const email = data?.email || 'cmlastrinitarias@gmail.com';
+  const emailDetalle =
+    data?.emailDetalle || 'Consultas administrativas y envío de órdenes';
+
   const whatsappText = encodeURIComponent(
-    `Hola, me gustaría solicitar un turno en Centro Médico Las Trinitarias (${motivoSeleccionado}).`
+    `Hola, me gustaría solicitar un turno en Centro Médico Las Trinitarias (${motivoActivo}).`
   );
 
   const datosContacto = [
     {
       titulo: 'Dirección del consultorio',
-      valor: 'Pueyrredón 1324, Ramos Mejía',
-      detalle: 'Provincia de Buenos Aires',
-      enlace:
-        'https://www.google.com/maps/search/?api=1&query=Pueyrredon+1324,+Ramos+Mejia,+Buenos+Aires',
+      valor: direccion,
+      detalle: direccionDetalle,
+      enlace: enlaceMaps,
       icono: (
         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -33,8 +69,8 @@ const Contact = () => {
     },
     {
       titulo: 'Horarios de atención',
-      valor: 'Lunes a Viernes • 9:00 a 18:00 h',
-      detalle: 'Atención con turnos programados',
+      valor: horarios,
+      detalle: horariosDetalle,
       icono: (
         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -43,8 +79,8 @@ const Contact = () => {
     },
     {
       titulo: 'Teléfono y WhatsApp',
-      valor: '+54 9 11 5704-3506',
-      detalle: 'Respuesta rápida en horario de atención',
+      valor: telefonoDisplay,
+      detalle: telefonoDetalle,
       enlace: `https://wa.me/${whatsappNumber}?text=${whatsappText}`,
       icono: (
         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -54,9 +90,9 @@ const Contact = () => {
     },
     {
       titulo: 'Correo electrónico',
-      valor: 'cmlastrinitarias@gmail.com',
-      detalle: 'Consultas administrativas y envío de órdenes',
-      enlace: 'mailto:cmlastrinitarias@gmail.com',
+      valor: email,
+      detalle: emailDetalle,
+      enlace: `mailto:${email}`,
       esEmail: true,
       icono: (
         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -66,7 +102,6 @@ const Contact = () => {
     },
   ];
 
-  // Variantes de animación Framer Motion
   const fadeUp = {
     hidden: { opacity: 0, y: 24 },
     visible: {
@@ -105,26 +140,22 @@ const Contact = () => {
                 variants={fadeUp}
                 className="text-xs font-bold tracking-[0.18em] text-[#6E3B96] uppercase"
               >
-                Contacto y Turnos
+                {etiquetaSuperior}
               </motion.p>
               <motion.h2
                 variants={fadeUp}
                 className="font-serif text-3xl sm:text-4xl xl:text-[48px] font-bold text-[#1D1D26] leading-[1.14] tracking-tight"
               >
-                Coordinemos tu{' '}
+                {tituloParte1}{' '}
                 <span className="italic font-normal text-[#6E3B96]">
-                  próxima consulta
+                  {tituloDestacado}
                 </span>
               </motion.h2>
               <motion.p
                 variants={fadeUp}
                 className="text-base sm:text-[17px] text-[#555563] leading-relaxed max-w-xl"
               >
-                Tu salud y tu tranquilidad son lo más importante. Agenda tu
-                turno de Reumatología y recibe una atención integral, humana y
-                especializada. Estamos para guiarte en cada paso de tu
-                tratamiento con el compromiso, la empatía y la calidez que
-                mereces.
+                {descripcion}
               </motion.p>
             </motion.div>
 
@@ -195,7 +226,6 @@ const Contact = () => {
           >
             <div className="relative overflow-hidden w-full flex flex-col justify-between rounded-[30px] bg-gradient-to-br from-[#6E3B96] via-[#592E7B] to-[#411E5C] p-8 sm:p-11 text-white shadow-[0_22px_50px_-12px_rgba(110,59,150,0.45)]">
               
-              {/* Detalle decorativo en esquina superior derecha */}
               <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#1EC2F3]/15 blur-3xl" />
 
               <div className="relative z-10 space-y-5">
@@ -215,14 +245,13 @@ const Contact = () => {
                   nuestra secretaría para elegir día y horario disponible.
                 </p>
 
-                {/* Selector rápido de motivo que personaliza el mensaje de WhatsApp */}
                 <div className="pt-2">
                   <p className="text-xs font-semibold tracking-[0.12em] text-white/75 uppercase mb-3">
                     1. Elegí el tipo de consulta
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     {motivos.map((motivo) => {
-                      const activo = motivoSeleccionado === motivo;
+                      const activo = motivoActivo === motivo;
                       return (
                         <motion.button
                           key={motivo}
@@ -244,7 +273,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Botones de acción directa */}
               <div className="relative z-10 pt-8 mt-8 border-t border-white/15 space-y-3.5">
                 <motion.a
                   whileHover={{ scale: 1.02 }}
@@ -268,7 +296,7 @@ const Contact = () => {
                 <motion.a
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  href="tel:+5491157043506"
+                  href={`tel:+${whatsappNumber}`}
                   className="w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/[0.06] hover:bg-white/15 px-7 py-3.5 text-sm font-medium text-white transition-colors duration-200"
                 >
                   <svg className="h-4 w-4 text-[#5CE1FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

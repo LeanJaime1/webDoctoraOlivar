@@ -1,14 +1,49 @@
 import { motion } from 'framer-motion';
+import { urlFor } from '../sanity/sanityClient';
 
-const Consultorio = () => {
-  const comodidades = [
+const Consultorio = ({ data }) => {
+  const etiquetaSuperior = data?.etiquetaSuperior || 'El Consultorio';
+  const tituloParte1 = data?.tituloParte1 || 'Un espacio pensado para';
+  const tituloDestacado = data?.tituloDestacado || 'tu tranquilidad';
+  const descripcion =
+    data?.descripcion ||
+    'Instalaciones modernas y accesibles diseñadas para brindarte una atención médica cálida, puntual y sin esperas innecesarias.';
+
+  const foto1Src = data?.foto1?.asset
+    ? urlFor(data.foto1).width(800).quality(90).url()
+    : 'consultorio2.jpeg';
+  const foto1Alt =
+    data?.foto1?.alt ||
+    'Interior del consultorio médico en Centro Médico Las Trinitarias';
+  const foto1Etiqueta = data?.foto1Etiqueta || 'Atención personalizada';
+
+  const foto2Src = data?.foto2?.asset
+    ? urlFor(data.foto2).width(800).quality(90).url()
+    : 'consultorio1.jpeg';
+  const foto2Alt =
+    data?.foto2?.alt ||
+    'Sala de recepción y espera de Centro Médico Las Trinitarias';
+  const foto2Etiqueta = data?.foto2Etiqueta || 'Confort y calidez';
+
+  const tarjetaTitulo = data?.tarjetaTitulo || 'Comodidad en cada visita';
+  const tarjetaDescripcion =
+    data?.tarjetaDescripcion ||
+    'Diseñamos cada detalle de Centro Médico Las Trinitarias para que tu consulta transcurra en un entorno sereno y cuidado.';
+
+  const comodidadesDefault = [
     'Ambiente climatizado y accesible en planta baja',
     'Sala de espera confortable con turnos puntuales',
     'Equipamiento diagnóstico en consultorio',
     'Ubicación céntrica de fácil acceso',
   ];
 
-  // Variantes de animación Framer Motion
+  const comodidades =
+    data?.comodidades && data.comodidades.length > 0
+      ? data.comodidades
+      : comodidadesDefault;
+
+  const textoEnlace = data?.textoEnlace || 'Cómo llegar al centro';
+
   const fadeUp = {
     hidden: { opacity: 0, y: 24 },
     visible: {
@@ -45,23 +80,22 @@ const Consultorio = () => {
             variants={fadeUp}
             className="text-xs font-bold tracking-[0.18em] text-[#6E3B96] uppercase"
           >
-            El Consultorio
+            {etiquetaSuperior}
           </motion.p>
           <motion.h2
             variants={fadeUp}
             className="font-serif text-3xl sm:text-4xl xl:text-[48px] font-bold text-[#1D1D26] leading-[1.14] tracking-tight"
           >
-            Un espacio pensado para{' '}
+            {tituloParte1}{' '}
             <span className="italic font-normal text-[#1EC2F3]">
-              tu tranquilidad
+              {tituloDestacado}
             </span>
           </motion.h2>
           <motion.p
             variants={fadeUp}
             className="text-base sm:text-[17px] text-[#555563] leading-relaxed max-w-2xl"
           >
-            Instalaciones modernas y accesibles diseñadas para brindarte una
-            atención médica cálida, puntual y sin esperas innecesarias.
+            {descripcion}
           </motion.p>
         </motion.div>
 
@@ -81,13 +115,13 @@ const Consultorio = () => {
             className="lg:col-span-4 group relative overflow-hidden rounded-[26px] bg-white shadow-[0_14px_35px_-12px_rgba(110,59,150,0.18)] border border-[#6E3B96]/15 h-[380px] lg:h-[500px] xl:h-[530px]"
           >
             <img
-              src="consultorio2.jpeg"
-              alt="Interior del consultorio médico en Centro Médico Las Trinitarias"
+              src={foto1Src}
+              alt={foto1Alt}
               className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#261136]/75 via-[#261136]/20 to-transparent p-6">
               <span className="inline-block rounded-full bg-white/95 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-[#6E3B96]">
-                Atención personalizada
+                {foto1Etiqueta}
               </span>
             </div>
           </motion.div>
@@ -99,13 +133,13 @@ const Consultorio = () => {
             className="lg:col-span-4 group relative overflow-hidden rounded-[26px] bg-white shadow-[0_14px_35px_-12px_rgba(110,59,150,0.18)] border border-[#6E3B96]/15 h-[380px] lg:h-[500px] xl:h-[530px]"
           >
             <img
-              src="consultorio1.jpeg"
-              alt="Sala de recepción y espera de Centro Médico Las Trinitarias"
+              src={foto2Src}
+              alt={foto2Alt}
               className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#261136]/75 via-[#261136]/20 to-transparent p-6">
               <span className="inline-block rounded-full bg-white/95 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-[#6E3B96]">
-                Confort y calidez
+                {foto2Etiqueta}
               </span>
             </div>
           </motion.div>
@@ -124,16 +158,16 @@ const Consultorio = () => {
               </div>
 
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1D1D26] leading-snug">
-                Comodidad en cada visita
+                {tarjetaTitulo}
               </h3>
 
               <p className="text-sm sm:text-[15px] text-[#555563] leading-relaxed">
-                Diseñamos cada detalle de Centro Médico Las Trinitarias para que tu consulta transcurra en un entorno sereno y cuidado.
+                {tarjetaDescripcion}
               </p>
 
               <ul className="space-y-3.5 pt-2">
-                {comodidades.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm sm:text-[15px] text-[#4A4A55]">
+                {comodidades.map((item, idx) => (
+                  <li key={`${item}-${idx}`} className="flex items-start gap-3 text-sm sm:text-[15px] text-[#4A4A55]">
                     <svg className="h-5 w-5 mt-0.5 flex-shrink-0 text-[#1EC2F3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
@@ -148,7 +182,7 @@ const Consultorio = () => {
                 href="#contacto"
                 className="group inline-flex items-center gap-2 text-sm sm:text-[15px] font-semibold text-[#6E3B96] hover:text-[#1EC2F3] transition-colors"
               >
-                <span>Cómo llegar al centro</span>
+                <span>{textoEnlace}</span>
                 <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
