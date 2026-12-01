@@ -62,82 +62,18 @@ const Footer = ({ data, contacto }) => {
         {/* Grilla central de 4 columnas: Marca/Redes + Secciones + Contacto + Mapa */}
         <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           
-          {/* Columna 1: Logo, descripción y Redes Sociales (4 cols) */}
+          {/* Columna 1: Logo, descripción y Redes Sociales */}
           <div className="lg:col-span-4 space-y-5">
             <a
               href="#inicio"
               aria-label="Centro Médico Las Trinitarias"
               className="inline-block group"
             >
-              <svg
+              <img
+                src="/logo-nav.png"
+                alt="Centro Médico Las Trinitarias"
                 className="w-full max-w-[300px] h-auto transition-transform duration-300 group-hover:scale-[1.02]"
-                viewBox="0 0 540 165"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <path
-                    id="trinitarias-heart"
-                    d="M95 44C72 16 26 16 14 48C4 75 24 114 95 154C166 114 186 75 176 48C164 16 118 16 95 44Z"
-                  />
-                  <clipPath id="heart-clip">
-                    <use href="#trinitarias-heart" />
-                  </clipPath>
-                  <linearGradient id="pulse-bar-grad" x1="16" y1="0" x2="524" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#E2E4E9" />
-                    <stop offset="35%" stopColor="#D1D5DB" />
-                    <stop offset="55%" stopColor="#9CA3AF" />
-                    <stop offset="100%" stopColor="#B0B5BD" />
-                  </linearGradient>
-                </defs>
-
-                <use
-                  href="#trinitarias-heart"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.22"
-                  strokeWidth="3"
-                />
-
-                <g clipPath="url(#heart-clip)">
-                  <rect x="0" y="0" width="190" height="165" fill="#6E3B96" />
-                  <path
-                    d="M0 95H68L86 67L110 116L126 95H190V165H0V95Z"
-                    fill="#1EC2F3"
-                  />
-                </g>
-
-                <path
-                  d="M23 95H68L86 67L110 116L126 95H524"
-                  stroke="url(#pulse-bar-grad)"
-                  strokeWidth="8"
-                  strokeLinecap="butt"
-                  strokeLinejoin="miter"
-                  strokeMiterlimit="10"
-                />
-
-                <text
-                  x="194"
-                  y="78"
-                  fill="#1EC2F3"
-                  fontFamily="Georgia, 'Times New Roman', serif"
-                  fontSize="47"
-                  letterSpacing="-0.5"
-                >
-                  Centro Médico
-                </text>
-
-                <text
-                  x="195"
-                  y="133"
-                  fill="#9F68CC"
-                  fontFamily="Georgia, 'Times New Roman', serif"
-                  fontWeight="700"
-                  fontSize="31.5"
-                  letterSpacing="1.8"
-                >
-                  LAS TRINITARIAS
-                </text>
-              </svg>
+              />
             </a>
 
             <p className="text-sm text-white/80 leading-relaxed max-w-sm">
